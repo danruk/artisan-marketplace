@@ -54,4 +54,4 @@ The goal is to deliver a fully functional web marketplace within 8 weeks, enabli
 ## Gantt Chart
 
 * ![Gantt Chart](image.png)
-* [View Full Gantt Chart (P3)](https://app.smartsheet.com/sheets/V87hQ8rP34FWFf44MW28f5vr4Cm96VFqR9j4pV51?view=gantt)
+* [View Full Gantt Chart](https://app.smartsheet.com/sheets/V87hQ8rP34FWFf44MW28f5vr4Cm96VFqR9j4pV51?view=gantt)
