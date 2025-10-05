@@ -46,10 +46,10 @@ The goal is to deliver a fully functional web marketplace within 8 weeks, enabli
 
 * **Frontend:** React.js (UI/UX), Tailwind CSS
 * **Backend:** Next.js
-* **Database:** PostgreSQL / SQLite
+* **Database:** PostgreSQL
 * **Testing:** Cypress, Jest
 * **Version Control & Collaboration:** GitHub
-* **Hosting/Deployment:** AWS, Netlify, or Vercel
+* **Hosting/Deployment:** Netlify/Vercel
 
 ## Gantt Chart
 
