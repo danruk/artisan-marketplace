@@ -6,7 +6,7 @@
 
 **Team:** Artisan-Lane
 
-* Aryan (Project Manager)
+* Aryan 
 * Saketh
 * Dan
 * Regan Nguyen
