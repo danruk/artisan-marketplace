@@ -27,12 +27,13 @@ The goal is to deliver a fully functional web marketplace within 8 weeks, enabli
 
 ### In-Scope:
 
-* Secure user registration & authentication (buyers, sellers, admins)
+* Secure user registration, authentication, and roles (buyers, sellers, admins)
 * Dynamic product listings with search/browse functionality
 * Shopping cart & checkout process
 * Inventory management for artisans
 * Admin dashboard for user and product management
-* Deployment on a reliable cloud platform (Vercel/AWS/Netlify)
+* Containerization via Docker
+* Deployment on a reliable cloud platform (Vercel)
 * End-to-end testing with Cypress/Jest
 
 ### Out-of-Scope:
@@ -44,14 +45,14 @@ The goal is to deliver a fully functional web marketplace within 8 weeks, enabli
 
 ## Tech Stack, Database & Libraries
 
-* **Frontend:** React.js (UI/UX), Tailwind CSS
-* **Backend:** Next.js
+* **Frontend:** React.js (UI/UX), Tailwind CSS, Vite
+* **Backend:** Node.js with Express.js
 * **Database:** PostgreSQL
 * **Testing:** Cypress, Jest
 * **Version Control & Collaboration:** GitHub
-* **Hosting/Deployment:** Netlify/Vercel
+* **Hosting/Deployment/Containerization:** Vercel and Docker
 
 ## Gantt Chart
 
 * ![Gantt Chart](Images/P03-L01.png)
-* [View Full Gantt Chart](https://app.smartsheet.com/sheets/V87hQ8rP34FWFf44MW28f5vr4Cm96VFqR9j4pV51?view=gantt)
+* [View Full Gantt Chart and Stakeholder Dashboard](https://app.smartsheet.com/sheets/V87hQ8rP34FWFf44MW28f5vr4Cm96VFqR9j4pV51?view=gantt)
