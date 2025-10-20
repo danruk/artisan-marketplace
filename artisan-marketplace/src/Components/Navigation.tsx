@@ -34,7 +34,7 @@ interface NavigationProps {
 
 export function Navigation({ currentPage, onNavigate, searchQuery, onSearchChange }: NavigationProps) {
   const { user, logout } = useAuth();
-  const { getTotalItems } = useCart();
+  const { getTotalItems, clearCart } = useCart();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navigationItems = [
@@ -172,7 +172,10 @@ export function Navigation({ currentPage, onNavigate, searchQuery, onSearchChang
                   )}
                   
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={logout}>
+                  <DropdownMenuItem onClick={() => {
+                    clearCart(); // Clear cart on logout
+                    logout(onNavigate); // Pass navigation function
+                  }}>
                     <LogOut className="mr-2 h-4 w-4" />
                     Log out
                   </DropdownMenuItem>

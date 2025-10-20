@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { AuthProvider } from './Contexts/AuthContext';
+import React, { useState, useEffect } from 'react';
+import { AuthProvider, useAuth } from './Contexts/AuthContext';
 import { CartProvider } from './Contexts/CartContext';
 import { Navigation } from './Components/Navigation';
 import { HomePage } from './Components/HomePage';
@@ -14,7 +14,8 @@ import { Toaster } from './Components/ui/sonner';
 
 type Page = 'home' | 'products' | 'product-detail' | 'cart' | 'checkout' | 'login' | 'register' | 'profile' | 'orders' | 'seller-dashboard' | 'admin-dashboard' | 'artisans' | 'about' | 'contact' | '404';
 
-export default function App() {
+function AppContent() {
+  const { user } = useAuth();
   const [currentPage, setCurrentPage] = useState<Page>('home');
   const [selectedProductId, setSelectedProductId] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -27,6 +28,15 @@ export default function App() {
     // Scroll to top when navigating
     window.scrollTo(0, 0);
   };
+
+  // Redirect to home if user logs out while on protected pages
+  useEffect(() => {
+    const protectedPages: Page[] = ['profile', 'orders', 'seller-dashboard', 'admin-dashboard', 'checkout'];
+    
+    if (!user && protectedPages.includes(currentPage)) {
+      setCurrentPage('home');
+    }
+  }, [user, currentPage]);
 
   const renderCurrentPage = () => {
     switch (currentPage) {
@@ -91,20 +101,26 @@ export default function App() {
   };
 
   return (
+    <div className="min-h-screen bg-background">
+      <Navigation
+        currentPage={currentPage}
+        onNavigate={handleNavigate}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+      />
+      <main>
+        {renderCurrentPage()}
+      </main>
+      <Toaster />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
     <AuthProvider>
       <CartProvider>
-        <div className="min-h-screen bg-background">
-          <Navigation
-            currentPage={currentPage}
-            onNavigate={handleNavigate}
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-          />
-          <main>
-            {renderCurrentPage()}
-          </main>
-          <Toaster />
-        </div>
+        <AppContent />
       </CartProvider>
     </AuthProvider>
   );

@@ -1,73 +1,115 @@
-# React + TypeScript + Vite
+# Artisan Marketplace
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack marketplace application for artisans to sell their handmade products, built with React, TypeScript, Node.js, and PostgreSQL.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **User Authentication**: Secure login/register with JWT tokens
+- **Role-based Access**: Buyer, Seller, and Admin roles
+- **Modern UI**: Built with React, TypeScript, and Tailwind CSS
+- **Secure Backend**: Express.js API with PostgreSQL database
+- **Real-time Updates**: Responsive design with modern UX
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Frontend
+- React 19 with TypeScript
+- Vite for build tooling
+- Tailwind CSS for styling
+- Radix UI components
+- React Hook Form for forms
 
-## Expanding the ESLint configuration
+### Backend
+- Node.js with Express
+- PostgreSQL database
+- JWT authentication
+- bcrypt for password hashing
+- CORS enabled
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Quick Start
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
+- Node.js (v18 or higher)
+- PostgreSQL (v12 or higher)
+- npm or yarn
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Clone and Install
+```bash
+git clone <repository-url>
+cd artisan-marketplace
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Database Setup
+1. Install PostgreSQL and create a database named `artisan_marketplace`
+2. Update database credentials in `server/.env` (see Backend Setup below)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 3. Backend Setup
+```bash
+# Create environment file
+npm run setup:env
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Run database migrations
+npm run db:migrate
+
+# Seed demo data (optional)
+npm run db:seed
+
+# Start backend server
+npm run server:dev
 ```
+
+### 4. Frontend Setup
+```bash
+# Start frontend development server
+npm run dev
+```
+
+The application will be available at:
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:3001
+
+## Project Structure
+
+```
+artisan-marketplace/
+├── src/                    # Frontend React app
+│   ├── Components/         # React components
+│   ├── Contexts/          # React contexts (Auth, Cart)
+│   ├── Data/             # Mock data
+│   └── Styles/           # CSS styles
+├── server/               # Backend Node.js app
+│   ├── config/           # Database configuration
+│   ├── middleware/       # Express middleware
+│   ├── routes/           # API routes
+│   ├── scripts/          # Database scripts
+│   └── index.js          # Server entry point
+└── public/               # Static assets
+```
+
+## API Endpoints
+
+### Authentication (`/api/auth`)
+- `POST /register` - Register new user
+- `POST /login` - User login
+- `GET /profile` - Get user profile (requires token)
+
+## Development
+
+### Available Scripts
+
+#### Frontend
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+
+#### Backend
+- `npm run server` - Start production server
+- `npm run server:dev` - Start development server with auto-restart
+- `npm run db:migrate` - Run database migrations
+- `npm run db:seed` - Seed demo data
+- `npm run setup:env` - Create environment file
+
+## License
+
+This project is licensed under the MIT License.
