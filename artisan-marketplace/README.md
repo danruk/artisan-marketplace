@@ -25,6 +25,7 @@ A full-stack marketplace application for artisans to sell their handmade product
 - JWT authentication
 - bcrypt for password hashing
 - CORS enabled
+- Running on render (deployed on cloud via Dockerfile containerization)
 
 ## Quick Start
 
@@ -42,7 +43,7 @@ npm install
 
 ### 2. Database Setup
 1. Install PostgreSQL and create a database named `artisan_marketplace`
-2. Update database credentials in `server/.env` (see Backend Setup below)
+2. Update database credentials in `.env` (see Backend Setup below)
 
 ### 3. Backend Setup
 ```bash
@@ -65,7 +66,7 @@ npm run server:dev
 npm run dev
 ```
 
-The application will be available at:
+The application available at:
 - Frontend: http://localhost:5173
 - Backend API: http://localhost:3001
 
@@ -87,7 +88,7 @@ artisan-marketplace/
 └── public/               # Static assets
 ```
 
-## API Endpoints
+## API Endpoints (auth)
 
 ### Authentication (`/api/auth`)
 - `POST /register` - Register new user
@@ -100,15 +101,10 @@ artisan-marketplace/
 
 #### Frontend
 - `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
 
 #### Backend
 - `npm run server` - Start production server
 - `npm run server:dev` - Start development server with auto-restart
-- `npm run db:migrate` - Run database migrations
-- `npm run db:seed` - Seed demo data
-- `npm run setup:env` - Create environment file
 
 ## License
 
