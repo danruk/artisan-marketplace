@@ -212,6 +212,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
   const { user } = useAuth();
   const [isProcessing, setIsProcessing] = useState(false);
   const [orderComplete, setOrderComplete] = useState(false);
+  const [orderId, setOrderId] = useState<number | null>(null);
   const [formData, setFormData] = useState({
     email: user?.email || '',
     firstName: user?.name.split(' ')[0] || '',
@@ -232,14 +233,55 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!user?.id) {
+      onNavigate('login');
+      return;
+    }
+
     setIsProcessing(true);
     
-    // Simulate payment processing
-    await new Promise(resolve => setTimeout(resolve, 3000));
-    
-    setIsProcessing(false);
-    setOrderComplete(true);
-    clearCart();
+    try {
+      // Build shipping address string
+      const shippingAddress = `${formData.firstName} ${formData.lastName}\n${formData.address}\n${formData.city}, ${formData.state} ${formData.zipCode}`;
+      
+      // Build payment details object (for future use, not stored in DB currently)
+      const paymentDetails = {
+        cardNumber: formData.cardNumber,
+        expiry: formData.expiry,
+        cvv: formData.cvv,
+        nameOnCard: formData.nameOnCard,
+      };
+
+      const token = localStorage.getItem('token');
+      const response = await fetch('http://localhost:3001/api/cart/checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token && { 'Authorization': `Bearer ${token}` }),
+        },
+        body: JSON.stringify({
+          userId: parseInt(user.id),
+          shippingAddress,
+          paymentDetails,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Checkout failed');
+      }
+
+      setIsProcessing(false);
+      setOrderId(data.orderId);
+      setOrderComplete(true);
+      clearCart();
+    } catch (error) {
+      console.error('Checkout error:', error);
+      setIsProcessing(false);
+      alert(error instanceof Error ? error.message : 'Failed to complete checkout. Please try again.');
+    }
   };
 
   if (orderComplete) {
@@ -253,7 +295,7 @@ export function CheckoutPage({ onNavigate }: CheckoutPageProps) {
               Thank you for your purchase. Your order has been confirmed and will be shipped soon.
             </p>
             <div className="space-y-2 mb-6">
-              <p><strong>Order Number:</strong> #ORD-{Date.now()}</p>
+              <p><strong>Order Number:</strong> #{orderId || 'PENDING'}</p>
               <p><strong>Total:</strong> ${(getTotalPrice() + (getTotalPrice() > 75 ? 0 : 9.99) + getTotalPrice() * 0.08).toFixed(2)}</p>
             </div>
             <div className="flex gap-4">
