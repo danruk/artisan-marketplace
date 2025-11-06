@@ -36,10 +36,17 @@ const seed = async () => {
     ];
     
     for (const user of demoUsers) {
+      // Delete existing demo user if it exists, then insert fresh
+      // This ensures the password is always correct (useful for quick client demo purposes)
+      await query(
+        `DELETE FROM users WHERE email = $1`,
+        [user.email]
+      );
+      
+      // Insert the demo user with correct password
       await query(
         `INSERT INTO users (name, email, password_hash, role, bio, created_at, updated_at) 
-         VALUES ($1, $2, $3, $4, $5, NOW(), NOW()) 
-         ON CONFLICT (email) DO NOTHING`,
+         VALUES ($1, $2, $3, $4, $5, NOW(), NOW())`,
         [user.name, user.email, user.password_hash, user.role, user.bio]
       );
     }
