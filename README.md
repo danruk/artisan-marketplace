@@ -34,7 +34,7 @@ The goal is to deliver a fully functional web marketplace within 8 weeks, enabli
 * Admin dashboard for user and product management
 * Containerization via Docker
 * Deployment on a reliable cloud platform (Vercel)
-* End-to-end testing with Cypress/Jest
+* End-to-end testing
 
 ### Out-of-Scope:
 
@@ -48,7 +48,7 @@ The goal is to deliver a fully functional web marketplace within 8 weeks, enabli
 * **Frontend:** React.js (UI/UX), Tailwind CSS, Vite
 * **Backend:** Node.js with Express.js
 * **Database:** PostgreSQL
-* **Testing:** Cypress, Jest
+* **Testing:** React Testing Library, Jest
 * **Version Control & Collaboration:** GitHub
 * **Hosting/Deployment/Containerization:** Vercel and Docker
 
