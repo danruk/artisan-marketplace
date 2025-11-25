@@ -20,47 +20,7 @@ From the homepage you can:
   - **Browse Collections** – curated picks, seasonal drops, and limited runs.
 - Skim the platform mission so you know where your purchases make an impact.
 
----
-
-## 2. Shop Page Essentials
-
-![Shop](images/shop-page.webp)
-
-Use the Shop page to narrow in on the right item:
-
-- Toggle between grid and list views depending on how much detail you want to see.
-- Filter via the left sidebar:
-  - Category (jewelry, ceramics, textiles, etc.)
-  - Price range sliders to stay within budget.
-- Sort by Featured, Price, or Rating to surface items that match your buying style.
-- Product cards include:
-  - High-resolution images
-  - Star ratings and badges (e.g., “Featured”, “Limited”)
-  - Short descriptions and artisan names
-- Select any card to open the full product detail view for specs, dimensions, and shipping notes.
-
----
-
-## 3. Meet the Makers
-
-![Artisans](images/artisans-page.webp)
-
-Use the Artisans page to discover who is behind each piece:
-
-- Scan artisan cards showing photos, specialties, years of experience, and customer counts.
-- Sustainability indicators highlight eco-friendly studios.
-- Tap **View Products** to see everything from that creator.
-- Use the heart icon to favorite artisans—personalized recommendations will lean toward makers you follow.
-
-Featured artisans:
-
-- John Doe – Ceramic artist
-- Marcus Rodriguez – Jewelry designer
-- Patrick Mahomes – Textile artist
-
----
-
-## 4. Product Detail Highlights
+## 2. Product Detail Highlights
 
 ![Shop](images/shop-page.webp)
 
@@ -72,38 +32,7 @@ Inside a product page you can:
 - Read verified customer reviews.
 - Add the item to your cart or wish list for later.
 
----
-
-## 5. Contact & Support
-
-![Contact](images/contact-page.webp)
-
-Need help at any stage of your purchase? Use the Contact page:
-
-### Contact Form
-
-- Fill in Name, Email, Subject, and Message, then press **Send Message**.
-
-### Email
-
-- Customer Support: support@artisanlane.com
-- General inquiries: hello@artisanlane.com
-
-### Phone
-
-- Customer Service: (555) 123-4567 (Mon–Fri, 9AM–6PM EST)
-
-### Address
-
-123 Artisan Avenue, Creative District, San Francisco, CA 94102
-
-### FAQ
-
-Answers popular buyer questions including shipping times, returns, refunds, and artisan communication.
-
----
-
-## 6. Shopping Cart Review
+## 3. Shopping Cart Review
 
 ![Shopping Cart](images/shopping-cart-page.webp)
 
@@ -121,7 +50,7 @@ Order Summary panel:
 
 ---
 
-## 7. Secure Checkout Flow
+## 4. Secure Checkout Flow
 
 ![Checkout](images/checkout-page.webp)
 
@@ -145,7 +74,7 @@ Checkout is split into clear sections:
 
 ---
 
-## 8. Order Confirmation & Tracking
+## 5. Order Confirmation & Tracking
 
 ![Order Confirmation](images/order-confirmation-page.webp)
 
@@ -159,7 +88,7 @@ You’ll also get a confirmation email with tracking details once the artisan sh
 
 ---
 
-## 9. Order History Dashboard
+## 6. Order History Dashboard
 
 ![Order-History](images/order-history-page.webp)
 
@@ -177,7 +106,7 @@ The Order History page summarizes every purchase:
 
 ---
 
-## 10. Account Settings for Buyers
+## 7. Account Settings for Buyers
 
 ![Profile](images/profile-page.webp)
 
@@ -194,5 +123,3 @@ Keep your account current to speed up future purchases:
 ### Security
 
 - Change your password and enable additional verification steps to protect stored addresses and payment methods.
-
----
